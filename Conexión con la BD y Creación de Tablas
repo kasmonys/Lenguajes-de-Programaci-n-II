@@ -1,0 +1,81 @@
+CREATE TABLE Centro (
+    id_centro INT IDENTITY(1,1) PRIMARY KEY,
+    nombre_centro VARCHAR(80) NOT NULL
+);
+GO
+
+
+CREATE TABLE Puesto (
+    id_puesto INT IDENTITY(1,1) PRIMARY KEY,
+    descripcion_puesto VARCHAR(80) NOT NULL
+);
+GO
+
+
+CREATE TABLE Empleado (
+    id_empleado INT IDENTITY(1,1) PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    apellido_paterno VARCHAR(50) NOT NULL,
+    apellido_materno VARCHAR(50) NOT NULL,
+    fecha_nacimiento DATE NOT NULL,
+    RFC VARCHAR(13) NOT NULL,
+    es_directivo BIT NOT NULL,
+    id_centro INT NOT NULL,
+    id_puesto INT NOT NULL,
+    FOREIGN KEY (id_centro) REFERENCES Centro(id_centro),
+    FOREIGN KEY (id_puesto) REFERENCES Puesto(id_puesto)
+);
+GO
+
+
+CREATE TABLE Directivo (
+    id_directivo INT IDENTITY(1,1) PRIMARY KEY,
+    id_empleado INT NOT NULL,
+    id_centro_supervisa INT NOT NULL,
+    prestacion_combustible BIT NOT NULL DEFAULT 0,
+
+    FOREIGN KEY (id_empleado) REFERENCES Empleado(id_empleado),
+    FOREIGN KEY (id_centro_supervisa) REFERENCES Centro(id_centro)
+);
+GO
+
+INSERT INTO Centro (nombre_centro) VALUES
+('Tiendas Ángel Flores Ropa'),
+('Tiendas Ángel Flores Muebles'),
+('Tiendas Ángel Flores Cajas'),
+('La Primavera Ropa'),
+('La Primavera Muebles'),
+('La Primavera Cajas');
+GO
+
+INSERT INTO Puesto (descripcion_puesto) VALUES
+('Vendedor'),
+('Cajero'),
+('Gerente'),
+('Auxiliar'),
+('Supervisor');
+GO
+
+INSERT INTO Empleado (
+    nombre, apellido_paterno, apellido_materno, fecha_nacimiento, RFC, es_directivo, id_centro, id_puesto
+) VALUES 
+('Jesus', 'Vega', 'Castro', '1988-03-26', 'VECJ880326XXX', 0, 1, 1),
+('Jose', 'Lopez', 'Perez',  '1980-01-01', 'LOPJ800101XXX', 1, 6, 3),
+('Maria', 'Gomez', 'Hernandez', '1992-07-15', 'GOHM920715XXX', 0, 2, 1),
+('Luis', 'Ramirez', 'Ortiz', '1990-11-22', 'RAOL901122XXX', 0, 3, 2),
+('Ana', 'Martinez', 'Soto', '1995-02-18', 'MASA950218XXX', 1, 4, 5),
+('Carlos', 'Diaz', 'Torres', '1987-10-05', 'DITC871005XXX', 0, 5, 4),
+('Fernanda', 'Ruiz', 'Moreno', '1993-09-12', 'RUMF930912XXX', 1, 1, 3);
+GO
+
+INSERT INTO Directivo (id_empleado, id_centro_supervisa, prestacion_combustible)
+VALUES 
+(2, 6, 1),  -- José supervisa Centro 6
+(5, 4, 0),  -- Ana supervisa Centro 4
+(7, 1, 1);  -- Fernanda supervisa Centro 1
+GO
+
+SELECT * FROM Centro;
+SELECT * FROM Puesto;
+SELECT * FROM Empleado;
+SELECT * FROM Directivo;
